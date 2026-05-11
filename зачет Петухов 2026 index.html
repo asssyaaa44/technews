@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNews | Новости технологий</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            line-height: 1.5;
+        }
+
+        /* Шапка */
+        .header {
+            background: #1a1a2e;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #4a9eff;
+        }
+
+        /* Меню */
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            padding: 0.5rem 0;
+        }
+
+        .nav a:hover, .nav a.active {
+            color: #4a9eff;
+        }
+
+        /* Бургер для мобильных */
+        .burger {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            background: #4a9eff;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #4a9eff;
+            color: #4a9eff;
+        }
+
+        .btn-outline:hover {
+            background: #4a9eff;
+            color: white;
+        }
+
+        /* Карточки */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Слайдер */
+        .slider-container {
+            background: #1a1a2e;
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .slider {
+            position: relative;
+            text-align: center;
+            min-height: 150px;
+        }
+
+        .slide {
+            display: none;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.3);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            padding: 0.2rem 0.8rem;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .prev { left: 0; }
+        .next { right: 0; }
+
+        /* Форма */
+        .form {
+            max-width: 500px;
+            margin: 2rem 0;
+        }
+
+        .form input, .form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: white;
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 1rem;
+            background: white;
+            border: none;
+            text-align: left;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .faq-answer {
+            padding: 0 1rem 1rem 1rem;
+            display: none;
+            color: #666;
+        }
+
+        .faq-answer.show {
+            display: block;
+        }
+
+        /* Футер */
+        .footer {
+            background: #1a1a2e;
+            color: #aaa;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .footer a {
+            color: #aaa;
+            text-decoration: none;
+            margin: 0 0.5rem;
+            cursor: pointer;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        /* Страницы */
+        .page {
+            display: none;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .float-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4a9eff;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 99;
+        }
+
+        .section-title {
+            margin: 1.5rem 0 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #4a9eff;
+        }
+
+        /* Адаптив */
+        @media (max-width: 700px) {
+            .burger {
+                display: block;
+            }
+            .nav {
+                display: none;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            .nav.active {
+                display: block;
+            }
+            .nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .slider-btn {
+                font-size: 1rem;
+            }
+        }
+
+        .blog-item {
+            background: white;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .blog-item img {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 500px) {
+            .blog-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            .blog-item img {
+                width: 100%;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header class="header">
+    <div class="container">
+        <div class="header .container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="logo">Tech<span>News</span></div>
+            <button class="burger" id="burgerBtn">☰</button>
+            <nav class="nav" id="mainNav">
+                <ul>
+                    <li><a onclick="showPage('home')" class="nav-link">Главная</a></li>
+                    <li><a onclick="showPage('about')" class="nav-link">О проекте</a></li>
+                    <li><a onclick="showPage('catalog')" class="nav-link">Каталог</a></li>
+                    <li><a onclick="showPage('blog')" class="nav-link">Блог</a></li>
+                    <li><a onclick="showPage('contacts')" class="nav-link">Контакты</a></li>
+                    <li><a onclick="showPage('feedback')" class="nav-link">Обратная связь</a></li>
+                    <li><a onclick="showPage('faq')" class="nav-link">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- ==================== СТРАНИЦЫ ==================== -->
+
+<!-- ГЛАВНАЯ -->
+<div id="page-home" class="page active-page">
+    <div class="slider-container">
+        <div class="container">
+            <div class="slider">
+                <div class="slide active">
+                    <h2>Новая версия ChatGPT 5 уже в тесте</h2>
+                    <p>OpenAI анонсировала революционные изменения</p>
+                </div>
+                <div class="slide">
+                    <h2>Квантовый компьютер заработал в России</h2>
+                    <p>Первый отечественный квантовый процессор</p>
+                </div>
+                <div class="slide">
+                    <h2>Apple показала новые MacBook</h2>
+                    <p>Процессор M4 и 20 часов работы</p>
+                </div>
+                <button class="slider-btn prev" id="prevSlide">❮</button>
+                <button class="slider-btn next" id="nextSlide">❯</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Последние новости</h2>
+        <div class="cards">
+            <div class="card">
+                <img src="https://picsum.photos/id/0/400/200" alt="Компьютер">
+                <div class="card-body">
+                    <h3>Вышла Windows 12</h3>
+                    <p>Новая ОС от Microsoft с встроенным ИИ-помощником</p>
+                    <a class="btn btn-outline" onclick="showPage('article1')">Читать →</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://picsum.photos/id/26/400/200" alt="VR очки">
+                <div class="card-body">
+                    <h3>Новая VR-гарнитура от Sony</h3>
+                    <p>Разрешение 8K и отслеживание глаз</p>
+                    <a class="btn btn-outline" onclick="showPage('article2')">Читать →</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://picsum.photos/id/1/400/200" alt="Ноутбук">
+                <div class="card-body">
+                    <h3>Ноутбуки на ARM обходят Intel</h3>
+                    <p>Новая архитектура показала рекордную автономность</p>
+                    <a class="btn btn-outline" onclick="showPage('article3')">Читать →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- О ПРОЕКТЕ -->
+<div id="page-about" class="page">
+    <div class="container">
+        <h1>О проекте TechNews</h1>
+        <img src="https://picsum.photos/id/2/800/300" alt="Офис" style="width:100%; border-radius:10px; margin:1rem 0">
+        <p>TechNews — это студенческий проект, созданный для освещения событий в мире технологий. Мы пишем простым языком о сложных вещах.</p>
+        <p>Сайт разработан в рамках индивидуального проекта студентом группы ИСиП-12 ГАПОУ «Колледж предпринимательства №11».</p>
+        <h3 style="margin-top:1rem">Наша цель</h3>
+        <p>Рассказывать о технологиях честно, понятно и интересно. Мы не копируем чужие новости, а перерабатываем их в увлекательные материалы.</p>
+    </div>
+</div>
+
+<!-- КАТАЛОГ -->
+<div id="page-catalog" class="page">
+    <div class="container">
+        <h1>Каталог технологий</h1>
+        <div class="cards">
+            <div class="card">
+                <img src="https://picsum.photos/id/151/400/200" alt="ИИ">
+                <div class="card-body">
+                    <h3>Искусственный интеллект</h3>
+                    <p>Нейросети, машинное обучение, ChatGPT</p>
+                    <a class="btn btn-outline" onclick="showPage('catalog-detail')">Подробнее →</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://picsum.photos/id/0/400/200" alt="Безопасность">
+                <div class="card-body">
+                    <h3>Кибербезопасность</h3>
+                    <p>Защита данных, вирусы, шифрование</p>
+                    <a class="btn btn-outline" onclick="showPage('catalog-detail')">Подробнее →</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://picsum.photos/id/96/400/200" alt="Гаджеты">
+                <div class="card-body">
+                    <h3>Гаджеты и устройства</h3>
+                    <p>Смартфоны, ноутбуки, планшеты</p>
+                    <a class="btn btn-outline" onclick="showPage('catalog-detail')">Подробнее →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ДЕТАЛИ КАТАЛОГА -->
+<div id="page-catalog-detail" class="page">
+    <div class="container">
+        <h1>Искусственный интеллект</h1>
+        <img src="https://picsum.photos/id/151/800/350" alt="ИИ" style="width:100%; border-radius:10px; margin:1rem 0">
+        <p><strong>Что такое ИИ?</strong> Это технология, которая позволяет компьютерам выполнять задачи, требующие человеческого интеллекта: распознавание образов, принятие решений, перевод языков.</p>
+        <h3>Примеры использования</h3>
+        <ul style="margin-left:1.5rem">
+            <li>Чат-боты (ChatGPT, Яндекс Алиса)</li>
+            <li>Распознавание лиц в соцсетях</li>
+            <li>Рекомендательные системы (YouTube, Netflix)</li>
+        </ul>
+        <a class="btn" onclick="showPage('catalog')" style="margin-top:1rem">← Назад в каталог</a>
+    </div>
+</div>
+
+<!-- БЛОГ / СТАТЬИ -->
+<div id="page-blog" class="page">
+    <div class="container">
+        <h1>Блог / Новости</h1>
+        <div id="blogList">
+            <div class="blog-item">
+                <img src="https://picsum.photos/id/15/200/120" alt="Кванты">
+                <div>
+                    <h3>Квантовый прорыв в 2026 году</h3>
+                    <p>Учёные из Китая создали 100-кубитный процессор</p>
+                    <a class="btn btn-outline" onclick="showPage('article1')">Читать →</a>
+                </div>
+            </div>
+            <div class="blog-item">
+                <img src="https://picsum.photos/id/91/200/120" alt="Наушники">
+                <div>
+                    <h3>Новые наушники с ИИ-переводом</h3>
+                    <p>Перевод 50 языков в реальном времени</p>
+                    <a class="btn btn-outline" onclick="showPage('article2')">Читать →</a>
+                </div>
+            </div>
+            <div class="blog-item">
+                <img src="https://picsum.photos/id/77/200/120" alt="Солнечные панели">
+                <div>
+                    <h3>Солнечные панели нового поколения</h3>
+                    <p>КПД достиг 32% — новый рекорд</p>
+                    <a class="btn btn-outline" onclick="showPage('article3')">Читать →</a>
+                </div>
+            </div>
+        </div>
+        <button id="loadMoreBtn" class="btn" style="margin: 1rem 0;">Загрузить ещё статью</button>
+    </div>
+</div>
+
+<!-- СТАТЬЯ 1 -->
+<div id="page-article1" class="page">
+    <div class="container">
+        <h1>Квантовый прорыв 2026</h1>
+        <img src="https://picsum.photos/id/15/800/350" alt="Квантовый компьютер" style="width:100%; border-radius:10px; margin:1rem 0">
+        <p>Китайские учёные представили квантовый процессор на 100 кубитов. Это позволяет решать задачи за секунды, на которые суперкомпьютерам нужны годы.</p>
+        <p>Новый процессор в 10 раз мощнее предыдущего. Ожидается, что к 2028 году появятся коммерческие квантовые компьютеры.</p>
+        <a class="btn" onclick="showPage('blog')">← Назад к блогу</a>
+    </div>
+</div>
+
+<!-- СТАТЬЯ 2 -->
+<div id="page-article2" class="page">
+    <div class="container">
+        <h1>Наушники с ИИ-переводом</h1>
+        <img src="https://picsum.photos/id/91/800/350" alt="Наушники" style="width:100%; border-radius:10px; margin:1rem 0">
+        <p>Sony выпустила наушники, которые переводят речь на 50 языков в реальном времени. Технология работает без интернета.</p>
+        <p>Цена новинки — 350 долларов. Уже доступны для предзаказа на официальном сайте.</p>
+        <a class="btn" onclick="showPage('blog')">← Назад к блогу</a>
+    </div>
+</div>
+
+<!-- СТАТЬЯ 3 -->
+<div id="page-article3" class="page">
+    <div class="container">
+        <h1>Рекордные солнечные панели</h1>
+        <img src="https://picsum.photos/id/77/800/350" alt="Солнечные панели" style="width:100%; border-radius:10px; margin:1rem 0">
+        <p>Учёные из Стэнфорда достигли КПД солнечных панелей 32%. Это на 10% больше предыдущего рекорда.</p>
+        <p>Новые панели гибкие и дешёвые, что сделает солнечную энергию доступной для каждого дома.</p>
+        <a class="btn" onclick="showPage('blog')">← Назад к блогу</a>
+    </div>
+</div>
+
+<!-- КОНТАКТЫ -->
+<div id="page-contacts" class="page">
+    <div class="container">
+        <h1>Контакты</h1>
+        <div style="background:white; padding:1.5rem; border-radius:10px; margin:1rem 0">
+            <p><strong>📍 Адрес:</strong> г. Москва, ул. Техническая, д. 11</p>
+            <p><strong>📞 Телефон:</strong> +7 (495) 123-45-67</p>
+            <p><strong>📧 Email:</strong> info@technews.ru</p>
+        </div>
+    </div>
+</div>
+
+<!-- ОБРАТНАЯ СВЯЗЬ -->
+<div id="page-feedback" class="page">
+    <div class="container">
+        <h1>Обратная связь</h1>
+        <form class="form" id="feedbackForm">
+            <input type="text" id="userName" placeholder="Ваше имя" required>
+            <input type="email" id="userEmail" placeholder="Email" required>
+            <textarea id="userMessage" rows="4" placeholder="Ваше сообщение" required></textarea>
+            <button type="submit" class="btn">Отправить</button>
+        </form>
+        <p id="formResult" style="color: green;"></p>
+    </div>
+</div>
+
+<!-- FAQ -->
+<div id="page-faq" class="page">
+    <div class="container">
+        <h1>Часто задаваемые вопросы</h1>
+        <div class="faq-item">
+            <button class="faq-question">Как часто обновляются новости?</button>
+            <div class="faq-answer">Новости обновляются каждый день в рабочие дни.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Можно ли предложить тему для статьи?</button>
+            <div class="faq-answer">Да, напишите нам через форму обратной связи.</div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Этот сайт настоящий?</button>
+            <div class="faq-answer">Это студенческий проект, созданный для защиты индивидуального проекта.</div>
+        </div>
+    </div>
+</div>
+
+<!-- ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ -->
+<div id="page-privacy" class="page">
+    <div class="container">
+        <h1>Политика конфиденциальности</h1>
+        <p>Мы не собираем и не храним ваши персональные данные. Форма обратной связи нужна только для демонстрации работы валидации.</p>
+        <p>Ваши данные не передаются третьим лицам.</p>
+        <a class="btn btn-outline" onclick="showPage('home')">На главную</a>
+    </div>
+</div>
+
+<!-- КАРТА САЙТА -->
+<div id="page-sitemap" class="page">
+    <div class="container">
+        <h1>Карта сайта</h1>
+        <ul style="margin:1rem 0 1rem 1.5rem">
+            <li><a onclick="showPage('home')">Главная</a></li>
+            <li><a onclick="showPage('about')">О проекте</a></li>
+            <li><a onclick="showPage('catalog')">Каталог</a></li>
+            <li><a onclick="showPage('blog')">Блог</a></li>
+            <li><a onclick="showPage('contacts')">Контакты</a></li>
+            <li><a onclick="showPage('feedback')">Обратная связь</a></li>
+            <li><a onclick="showPage('faq')">FAQ</a></li>
+            <li><a onclick="showPage('privacy')">Политика конфиденциальности</a></li>
+            <li><a onclick="showPage('sitemap')">Карта сайта</a></li>
+            <li><a onclick="showPage('thankyou')">Благодарность</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- БЛАГОДАРНОСТЬ -->
+<div id="page-thankyou" class="page">
+    <div class="container" style="text-align:center; padding:3rem">
+        <h1>Спасибо за обращение!</h1>
+        <p>Мы ответим вам в ближайшее время.</p>
+        <a class="btn" onclick="showPage('home')">На главную</a>
+    </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ПОДПИСКИ -->
+<button class="float-btn" id="subscribeFloatBtn">📧 Подписаться</button>
+<div class="modal" id="subscribeModal">
+    <div class="modal-content">
+        <span class="modal-close" id="closeModalBtn">&times;</span>
+        <h3>Подписка на новости</h3>
+        <p>Получайте самые важные новости раз в неделю</p>
+        <form id="modalSubscribeForm">
+            <input type="email" id="modalEmail" placeholder="Ваш email" style="width:100%; padding:0.5rem; margin:1rem 0" required>
+            <button type="submit" class="btn" style="width:100%">Подписаться</button>
+        </form>
+    </div>
+</div>
+
+<!-- ФУТЕР -->
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 TechNews. Студент группы ИСиП-12, ГАПОУ «Колледж предпринимательства №11»</p>
+        <p>
+            <a onclick="showPage('privacy')">Политика конфиденциальности</a> |
+            <a onclick="showPage('sitemap')">Карта сайта</a> |
+            <a onclick="showPage('thankyou')">Благодарность</a>
+        </p>
+    </div>
+</footer>
+
+<script>
+    // ========== ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ ==========
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active-page');
+        });
+        document.getElementById('page-' + pageId).classList.add('active-page');
+        window.scrollTo({ top: 0 });
+        // Закрыть бургер-меню
+        document.getElementById('mainNav').classList.remove('active');
+    }
+
+    // ========== БУРГЕР-МЕНЮ ==========
+    document.getElementById('burgerBtn').onclick = function() {
+        document.getElementById('mainNav').classList.toggle('active');
+    };
+
+    // ========== СЛАЙДЕР ==========
+    let slides = document.querySelectorAll('.slide');
+    let current = 0;
+    function showSlide(n) {
+        slides.forEach(s => s.classList.remove('active'));
+        current = (n + slides.length) % slides.length;
+        slides[current].classList.add('active');
+    }
+    document.getElementById('prevSlide')?.addEventListener('click', () => showSlide(current - 1));
+    document.getElementById('nextSlide')?.addEventListener('click', () => showSlide(current + 1));
+
+    // ========== FAQ АККОРДЕОН ==========
+    document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+            btn.nextElementSibling.classList.toggle('show');
+        });
+    });
+
+    // ========== ВАЛИДАЦИЯ ФОРМЫ ОБРАТНОЙ СВЯЗИ ==========
+    document.getElementById('feedbackForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        let name = document.getElementById('userName').value.trim();
+        let email = document.getElementById('userEmail').value.trim();
+        let msg = document.getElementById('userMessage').value.trim();
+        if (!name || !email || !msg) {
+            alert('Заполните все поля!');
+            return;
+        }
+        if (!email.includes('@')) {
+            alert('Введите корректный email!');
+            return;
+        }
+        document.getElementById('formResult').innerHTML = 'Сообщение отправлено! Спасибо.';
+        this.reset();
+        setTimeout(() => showPage('thankyou'), 1000);
+    });
+
+    // ========== МОДАЛЬНОЕ ОКНО ПОДПИСКИ ==========
+    const modal = document.getElementById('subscribeModal');
+    document.getElementById('subscribeFloatBtn').onclick = () => modal.style.display = 'flex';
+    document.getElementById('closeModalBtn').onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+    
+    document.getElementById('modalSubscribeForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        let email = document.getElementById('modalEmail').value.trim();
+        if (email && email.includes('@')) {
+            alert('Вы подписались на рассылку!');
+            modal.style.display = 'none';
+            this.reset();
+        } else {
+            alert('Введите корректный email');
+        }
+    });
+
+    // ========== ДИНАМИЧЕСКАЯ ПОДГРУЗКА В БЛОГЕ ==========
+    let loaded = false;
+    document.getElementById('loadMoreBtn')?.addEventListener('click', function() {
+        if (!loaded) {
+            let blogDiv = document.getElementById('blogList');
+            let newItem = document.createElement('div');
+            newItem.className = 'blog-item';
+            newItem.innerHTML = `
+                <img src="https://picsum.photos/id/82/200/120" alt="Робот">
+                <div>
+                    <h3>Роботы-курьеры вышли на улицы Москвы</h3>
+                    <p>Яндекс начал тестирование автономных доставщиков</p>
+                    <a class="btn btn-outline" onclick="alert('Статья в разработке')">Читать →</a>
+                </div>
+            `;
+            blogDiv.appendChild(newItem);
+            this.textContent = 'Загружено!';
+            this.disabled = true;
+            loaded = true;
+        }
+    });
+</script>
+
+</body>
+</html>
